@@ -16,9 +16,14 @@ func main() {
 	// Middleware
 	r.Use(middleware.Logger())
 
+	// Load HTML templates
+	r.LoadHTMLGlob("templates/*")
+
 	// Routes
 	r.GET("/", controllers.Index)
 	r.GET("/about", controllers.About)
+	r.GET("/contact", controllers.Contact)
+	r.POST("/contact", controllers.Contact)
 
 	// Serve static files
 	r.Static("/static", "./static")
