@@ -16,6 +16,9 @@ func main() {
 	// Middleware
 	r.Use(middleware.Logger())
 
+	// Health check endpoint
+	r.GET("/health", controllers.Health)
+
 	// Routes
 	r.GET("/", controllers.Index)
 	r.GET("/about", controllers.About)
