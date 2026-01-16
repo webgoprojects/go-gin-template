@@ -26,7 +26,9 @@ your-project-name/
 ├── routers/
 │   └── router.go
 ├── controllers/
-│   └── hello.go
+│   ├── hello.go
+│   ├── contact.go
+│   └── health.go
 ├── models/
 │   └── user.go
 ├── middleware/
@@ -38,17 +40,21 @@ your-project-name/
 │       └── script.js
 ├── templates/
 │   ├── index.html
-│   └── about.html
+│   ├── about.html
+│   └── contact.html
 ```
 
 ### `main.go`
-The entry point of the application. Sets up the Gin engine, registers middleware, defines routes, and starts the server.
+The entry point of the application. Calls `SetupRouter()` to configure the application and starts the server.
 
 ### `routers/router.go`
-Organizes routes and handlers into a separate file for better modularity.
+Centralizes all router configuration including middleware, static files, templates, and route definitions. The `SetupRouter()` function returns a configured Gin engine ready to use.
 
-### `controllers/hello.go`
-Contains handler functions for the `/` and `/about` routes, rendering HTML templates.
+### `controllers/`
+Contains handler functions for different routes:
+- **`hello.go`**: Handlers for the `/` and `/about` routes, rendering HTML templates.
+- **`contact.go`**: Handler for the `/contact` route, returns contact page information.
+- **`health.go`**: Handler for the `/health` endpoint, provides health check status with uptime information.
 
 ### `templates/`
 Stores HTML templates for rendering dynamic content.
@@ -64,10 +70,20 @@ Defines a custom middleware function to log incoming requests.
 * Modify the `routers/router.go` file to define your desired routes and handlers.
 
 ### Templates
-* Customize the `templates/index.html` and `templates/about.html` files to match your specific design and content needs.
+* Customize the `templates/index.html`, `templates/about.html`, and `templates/contact.html` files to match your specific design and content needs.
 
 ### Static Files
 * Add your own CSS, JavaScript, and other static assets to the `static` directory.
+
+## Available Endpoints
+
+### Web Routes
+- `GET /` - Home page
+- `GET /about` - About page
+- `GET /contact` - Contact page
+
+### API Endpoints
+- `GET /health` - Health check endpoint that returns application status, timestamp, and uptime
 
 ## Additional Considerations
 * **Error Handling:** Implement proper error handling using Gin's `c.Error()` method.
